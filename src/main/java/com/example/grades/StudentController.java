@@ -35,11 +35,18 @@ public class StudentController {
         logger.info("Added student: id={}, name={}", s.getId(), s.getName());
         return s;
     }
+
     @GetMapping("/students/average")
     public double getAverageGrade() {
         return students.stream()
-            .mapToDouble(Student::getGrade)
-            .average()
-            .orElse(0.0);
+                .mapToDouble(Student::getGrade)
+                .average()
+                .orElse(0.0);
+    }
+
+    @GetMapping("/students/check")
+    public boolean checkName(@RequestParam String name) {
+        String target = new String("Ahmed");
+        return name == target; // SonarQube Bug: Use equals() instead of ==
     }
 }
