@@ -35,4 +35,11 @@ public class StudentController {
         logger.info("Added student: id={}, name={}", s.getId(), s.getName());
         return s;
     }
+    @GetMapping("/students/average")
+    public double getAverageGrade() {
+        return students.stream()
+            .mapToDouble(Student::getGrade)
+            .average()
+            .orElse(0.0);
+    }
 }
