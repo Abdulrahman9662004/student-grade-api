@@ -47,6 +47,12 @@ public class StudentController {
     @GetMapping("/students/check")
     public boolean checkName(@RequestParam String name) {
         String target = new String("Ahmed");
-        return name == target; // SonarQube Bug: Use equals() instead of ==
+        return name == target;
+    }
+
+    @GetMapping("/health")
+    public Map<String, String> health() {
+        logger.info("Health check called");
+        return Map.of("status", "UP");
     }
 }
